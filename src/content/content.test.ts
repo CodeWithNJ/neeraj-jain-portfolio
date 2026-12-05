@@ -170,6 +170,30 @@ describe("experience.ts", () => {
   });
 });
 
+describe("profile.ts site links", () => {
+  it("lists the backend resume first, as the primary track", () => {
+    expect(profile.resumes.map((r) => r.track)).toEqual(["backend", "ai"]);
+  });
+
+  it("rejects external nav links and resumes outside /resume/*.pdf", () => {
+    const external = [{ label: "X", href: "https://example.com" }];
+    expect(profileSchema.safeParse({ ...profile, nav: external }).success).toBe(
+      false,
+    );
+    const resumes = [{ ...profile.resumes[0], href: "/cv.docx" }];
+    expect(profileSchema.safeParse({ ...profile, resumes }).success).toBe(
+      false,
+    );
+  });
+
+  it("rejects a repeated resume track", () => {
+    const resumes = [profile.resumes[0], profile.resumes[0]];
+    expect(profileSchema.safeParse({ ...profile, resumes }).success).toBe(
+      false,
+    );
+  });
+});
+
 describe("all content", () => {
   it("contains no phone number", () => {
     expect(json({ profile, capabilities, work, experience })).not.toMatch(
