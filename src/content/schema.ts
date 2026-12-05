@@ -16,6 +16,12 @@ const period = z
     message: "end must not be before start",
   });
 
+/** Header navigation: site-relative paths only (fragments allowed, e.g. "/#selected-work"). */
+export const navItemSchema = z.strictObject({
+  label: text,
+  href: z.string().regex(/^\/(?!\/)[a-z0-9\-/]*(#[a-z0-9-]+)?$/, "site path"),
+});
+
 export const profileSchema = z.strictObject({
   name: text,
   positioning: text,
@@ -25,6 +31,7 @@ export const profileSchema = z.strictObject({
   github: z.url({ protocol: /^https$/ }),
   linkedin: z.url({ protocol: /^https$/ }),
   bioShort: text,
+  nav: z.array(navItemSchema).min(1),
 });
 
 export const capabilityGroupSchema = z.strictObject({

@@ -17,6 +17,7 @@ Quiet editorial: type, space and a single hairline rule do all the work. No grad
 - No shadows, gradients or blur, in classes, inline styles or CSS.
 - Spacing steps 0, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32 (×4px). Other steps such as `p-5` don't exist, and a test fails on any class that uses one, because Tailwind would silently emit nothing.
 - Radii: `rounded-sm` (2px) and `rounded-md` (4px). Nothing larger.
+- Layout widths: `max-w-reading` (720px, holds `prose-measure`) and `max-w-wide` (1100px). Use them through `<Container width="prose" | "wide">`, which adds the gutters: 24px on mobile, 32px from `sm`, 48px from `lg`. There's no 20px spacing step.
 - `--color-accent` is for links and focus rings only.
 
 ## Utilities

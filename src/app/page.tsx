@@ -1,63 +1,11 @@
-import Image from "next/image";
+import { Container } from "@/components/layout/Container";
+import { profile } from "@/content/profile";
 
-// Starter page from create-next-app, restyled with design tokens only (PORT-5). Replaced by the real home page later.
+// Placeholder until the home page ticket. The root layout owns <main>; this owns the page's one h1.
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-surface">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-surface-raised sm:items-start">
-        <Image
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs font-serif text-h2 font-semibold text-text">
-            To get started, edit the{" "}
-            <code className="rounded-sm bg-surface-muted px-1 font-mono text-meta">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lead text-text-muted">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app">
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-body font-semibold sm:flex-row">
-          <a
-            className="flex h-12 items-center justify-center gap-2 rounded-md border border-border-strong px-6"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 items-center justify-center rounded-md border border-border px-6"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Container className="py-16">
+      <h1 className="font-serif text-h1 font-semibold">{profile.name}</h1>
+    </Container>
   );
 }

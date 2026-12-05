@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_SENTRY_ENVIRONMENT: resolveSentryEnvironment(
       process.env.VERCEL_TARGET_ENV ?? process.env.VERCEL_ENV,
     ),
+    // Footer copyright year, fixed at build time. new Date() in render would fail under cacheComponents.
+    BUILD_YEAR: String(new Date().getFullYear()),
   },
   /* config options here */
   cacheComponents: true,

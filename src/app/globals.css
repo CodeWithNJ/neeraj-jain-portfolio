@@ -81,6 +81,11 @@
   --spacing-24: 6rem;
   --spacing-32: 8rem;
 
+  /* Layout widths (max-w-reading, max-w-wide). Containers are content-box, so gutters sit outside these.
+     reading: 720px holds .prose-measure's 68ch of body text. wide: work grid and capability columns. */
+  --container-reading: 45rem;
+  --container-wide: 68.75rem;
+
   /* Radii: nothing larger. No rounded cards. */
   --radius-sm: 2px;
   --radius-md: 4px;

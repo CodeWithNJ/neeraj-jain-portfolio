@@ -170,6 +170,15 @@ describe("experience.ts", () => {
   });
 });
 
+describe("profile.ts site links", () => {
+  it("rejects external and protocol-relative nav links", () => {
+    for (const href of ["https://example.com", "//evil"]) {
+      const nav = [{ label: "X", href }];
+      expect(profileSchema.safeParse({ ...profile, nav }).success).toBe(false);
+    }
+  });
+});
+
 describe("all content", () => {
   it("contains no phone number", () => {
     expect(json({ profile, capabilities, work, experience })).not.toMatch(
