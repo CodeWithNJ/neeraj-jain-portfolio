@@ -22,10 +22,6 @@ export const experience = experienceSchema.parse({
           track: "both",
         },
         {
-          text: "Added vector search over transcripts with ChromaDB embeddings to power retrieval-augmented answers.",
-          track: "ai",
-        },
-        {
           text: "Automated CRM updates with n8n workflows, cutting manual CRM updates by ~90%.",
           track: "both",
         },

@@ -7,7 +7,7 @@ export const work = workSchema.parse([
     slug: "pharmacy-catalog-data-model",
     employer: "Repill",
     problemHeadline:
-      "Designing the e-commerce schema and bulk-ingestion pipeline for a 20,000-product pharmacy catalog",
+      "Designing the e-commerce schema and bulk-ingestion pipeline for a 20,000+ product pharmacy catalog",
     summary:
       "I modelled the full ordering schema for a pharmacy-ordering platform and built the pipeline that loads its catalog in bulk.",
     role: "Software Engineer 2",
@@ -62,7 +62,7 @@ export const work = workSchema.parse([
       duration: "Ongoing since Jul 2025",
       whatIOwned: [
         "Session-based REST API with multi-turn conversation state",
-        "Data pipeline joining transcript records in MongoDB with files in S3",
+        "Retrieval over transcripts stored across MongoDB and S3",
         "A 35-test suite covering the API",
       ],
       teamContext: null,
