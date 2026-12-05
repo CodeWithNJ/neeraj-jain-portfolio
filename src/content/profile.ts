@@ -23,17 +23,4 @@ export const profile = profileSchema.parse({
     { label: "About", href: "/about" },
     { label: "Resume", href: "/resume" },
   ],
-  // Primary track first. The PDFs go in public/resume/ (check them by hand for a phone number).
-  resumes: [
-    {
-      track: "backend",
-      label: "Resume — Backend",
-      href: "/resume/neeraj-jain-resume-backend.pdf",
-    },
-    {
-      track: "ai",
-      label: "Resume — AI / Forward Deployed",
-      href: "/resume/neeraj-jain-resume-ai.pdf",
-    },
-  ],
 });

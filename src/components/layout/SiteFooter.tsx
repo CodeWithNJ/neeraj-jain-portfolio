@@ -23,13 +23,6 @@ export function SiteFooter({ year }: { year: number }) {
             <a href={profile.linkedin}>LinkedIn</a>
           </li>
         </ul>
-        <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
-          {profile.resumes.map(({ track, label, href }) => (
-            <li key={track}>
-              <a href={href}>{label}</a>
-            </li>
-          ))}
-        </ul>
         <p>
           © {year} {profile.name}
         </p>

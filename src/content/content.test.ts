@@ -171,26 +171,11 @@ describe("experience.ts", () => {
 });
 
 describe("profile.ts site links", () => {
-  it("lists the backend resume first, as the primary track", () => {
-    expect(profile.resumes.map((r) => r.track)).toEqual(["backend", "ai"]);
-  });
-
-  it("rejects external nav links and resumes outside /resume/*.pdf", () => {
+  it("rejects external and protocol-relative nav links", () => {
     for (const href of ["https://example.com", "//evil"]) {
       const nav = [{ label: "X", href }];
       expect(profileSchema.safeParse({ ...profile, nav }).success).toBe(false);
     }
-    const resumes = [{ ...profile.resumes[0], href: "/cv.docx" }];
-    expect(profileSchema.safeParse({ ...profile, resumes }).success).toBe(
-      false,
-    );
-  });
-
-  it("rejects a repeated resume track", () => {
-    const resumes = [profile.resumes[0], profile.resumes[0]];
-    expect(profileSchema.safeParse({ ...profile, resumes }).success).toBe(
-      false,
-    );
   });
 });
 

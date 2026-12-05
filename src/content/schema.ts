@@ -22,13 +22,6 @@ export const navItemSchema = z.strictObject({
   href: z.string().regex(/^\/(?!\/)[a-z0-9\-/]*(#[a-z0-9-]+)?$/, "site path"),
 });
 
-/** A resume PDF in public/resume/. The first entry is the primary track. */
-export const resumeLinkSchema = z.strictObject({
-  track: z.enum(["backend", "ai"]),
-  label: text,
-  href: z.string().regex(/^\/resume\/[a-z0-9-]+\.pdf$/, "/resume/*.pdf"),
-});
-
 export const profileSchema = z.strictObject({
   name: text,
   positioning: text,
@@ -39,12 +32,6 @@ export const profileSchema = z.strictObject({
   linkedin: z.url({ protocol: /^https$/ }),
   bioShort: text,
   nav: z.array(navItemSchema).min(1),
-  resumes: z
-    .array(resumeLinkSchema)
-    .min(1)
-    .refine((r) => new Set(r.map((x) => x.track)).size === r.length, {
-      message: "one resume per track",
-    }),
 });
 
 export const capabilityGroupSchema = z.strictObject({

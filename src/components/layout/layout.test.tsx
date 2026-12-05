@@ -81,7 +81,7 @@ describe("SiteFooter", () => {
     expect(email).toHaveTextContent(profile.email);
   });
 
-  it("links GitHub (labelled with the handle), LinkedIn and both resumes", () => {
+  it("links GitHub (labelled with the handle) and LinkedIn, and no resume PDFs", () => {
     render(<SiteFooter year={2026} />);
     expect(screen.getByRole("link", { name: /CodeWithNJ/ })).toHaveAttribute(
       "href",
@@ -91,12 +91,7 @@ describe("SiteFooter", () => {
       "href",
       profile.linkedin,
     );
-    for (const resume of profile.resumes) {
-      expect(screen.getByRole("link", { name: resume.label })).toHaveAttribute(
-        "href",
-        resume.href,
-      );
-    }
+    expect(document.querySelector('a[href$=".pdf"]')).toBeNull();
   });
 
   it("prints the year it is given, and no forms or buttons", () => {
@@ -133,7 +128,6 @@ describe("SiteShell", () => {
       profile.email,
       "CodeWithNJ on GitHub",
       "LinkedIn",
-      ...profile.resumes.map((r) => r.label),
     ]);
     expect(order[0]).toHaveAttribute("href", "#main");
     expect(order[1]).toHaveAttribute("href", "/");
