@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Diagram, Edge, Node, anchor, box } from ".";
 import { arrowhead, route } from "./geometry";
+import { STROKE } from "./tokens";
 
 describe("geometry", () => {
   it("snaps boxes to the 8px grid", () => {
@@ -73,5 +74,73 @@ describe("<Diagram>", () => {
     expect(one.getAttribute("aria-labelledby")).not.toBe(
       two.getAttribute("aria-labelledby"),
     );
+  });
+});
+
+describe("<Node>", () => {
+  const renderNode = (props: Partial<Parameters<typeof Node>[0]> = {}) =>
+    render(
+      <svg>
+        <Node {...box(0, 0, 12)} label="API" {...props} />
+      </svg>,
+    ).container;
+
+  it("renders a second line for the sublabel", () => {
+    expect(renderNode().querySelectorAll("text")).toHaveLength(1);
+    const texts = renderNode({ sublabel: "NestJS" }).querySelectorAll("text");
+    expect([...texts].map((t) => t.textContent)).toEqual(["API", "NestJS"]);
+  });
+
+  it("thickens the outline for emphasis", () => {
+    const rect = (c: HTMLElement) => c.querySelector("rect")!;
+    expect(rect(renderNode()).style.strokeWidth).toBe(`${STROKE.hairline}`);
+    expect(rect(renderNode({ emphasis: true })).style.strokeWidth).toBe(
+      `${STROKE.emphasis}`,
+    );
+  });
+});
+
+describe("<Edge>", () => {
+  const renderEdge = (props: Parameters<typeof Edge>[0]) =>
+    render(
+      <svg>
+        <Edge {...props} />
+      </svg>,
+    ).container;
+
+  it("ends the arrowhead exactly at `to` and the line at the arrow base", () => {
+    const c = renderEdge({
+      from: { x: 0, y: 0 },
+      to: { x: 100, y: 40 },
+      kind: "elbow",
+    });
+    const [line, head] = c.querySelectorAll("path");
+    expect(head.getAttribute("d")).toMatch(/^M100 40 /);
+    expect(line.getAttribute("d")).toBe("M0 0 L50 0 L50 40 L92 40");
+  });
+
+  it("puts the label at the middle of the path length", () => {
+    const c = renderEdge({
+      from: { x: 0, y: 0 },
+      to: { x: 100, y: 40 },
+      kind: "elbow",
+      label: "write",
+    });
+    // Total length 140; halfway (70) is 20 units down the vertical segment at x=50.
+    const text = c.querySelector("text")!;
+    expect(text.getAttribute("x")).toBe("50");
+    expect(Number(text.getAttribute("y"))).toBeLessThan(20);
+  });
+});
+
+describe("<Diagram> output", () => {
+  it("uses no <marker> elements and never scales past its design width", () => {
+    const { container } = render(
+      <Diagram title="T" description="D." width={320} height={80}>
+        <Edge from={{ x: 0, y: 0 }} to={{ x: 80, y: 0 }} />
+      </Diagram>,
+    );
+    expect(container.querySelector("marker")).toBeNull();
+    expect(container.querySelector("svg")!.style.maxWidth).toBe("320px");
   });
 });
