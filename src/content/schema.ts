@@ -61,6 +61,7 @@ export const capabilitiesSchema = z
     { message: "a primary group comes first; supporting groups come last" },
   );
 
+/** A case study's metadata. Its body is src/content/work/<slug>.mdx (no frontmatter). */
 export const caseStudySchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "kebab-case slug"),
   employer: text,
@@ -78,8 +79,6 @@ export const caseStudySchema = z.strictObject({
     /** null until Neeraj supplies it; pages should omit the field. */
     teamContext: text.nullable(),
   }),
-  /** Long-form case study. null until written. */
-  body: text.nullable(),
 });
 
 export const workSchema = z

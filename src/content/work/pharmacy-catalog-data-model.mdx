@@ -1,0 +1,36 @@
+import { anchor, box } from "../../components/diagram";
+
+export const a = box(2, 3, 18);
+export const b = box(36, 3, 18);
+
+Placeholder body. This paragraph stands in for the case study, which Neeraj will write. It exists to prove that the body renders inside the page.
+
+Another placeholder paragraph, so the body has more than one block of running text. Metadata for this case study lives in `work.ts`, not in this file.
+
+<ScopeRow />
+
+<Callout>Placeholder note. A callout holds a single caveat or aside.</Callout>
+
+<Figure
+  ratio="3 / 1"
+  caption="Placeholder diagram: step A hands off to step B."
+>
+  <Diagram
+    title="Placeholder diagram"
+    description="Two placeholder steps. Step A hands off to step B."
+    width={448}
+    height={96}
+  >
+    <Node {...a} label="Step A" />
+    <Node {...b} label="Step B" emphasis />
+    <Edge from={anchor(a, "right")} to={anchor(b, "left")} label="hand-off" />
+  </Diagram>
+</Figure>
+
+## Placeholder section
+
+A placeholder list, to exercise the base elements:
+
+- An item with **strong** text
+- An item with _emphasis_
+- An item with a [link to the home page](/)

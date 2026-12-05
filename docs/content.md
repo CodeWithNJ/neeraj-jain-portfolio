@@ -2,6 +2,14 @@
 
 All site copy lives in `src/content/` as typed data. Each module checks its data against the Zod schemas in `schema.ts` when it loads, so bad content fails the build. `src/content/content.test.ts` enforces the rules below.
 
+## Case-study bodies
+
+- One MDX file per `work.ts` record at `src/content/work/<slug>.mdx`. A test fails on a missing body or an orphan file.
+- **No frontmatter.** Every piece of metadata (headline, stack, scope, dates) lives in `work.ts`. Bodies hold prose and components only.
+- Rule 2 applies to bodies: the same metric checks run over every `.mdx` file.
+- `<ScopeRow />` takes no props in MDX; the page fills it from the record. Outside production it throws on a performance claim.
+- Import helpers with relative paths (`../../components/diagram`): the `@/` alias doesn't resolve inside `.mdx` under Vitest.
+
 ## Positioning
 
 The site presents Neeraj as a backend engineer for full-time backend roles in India. The main readers are recruiters and non-technical screeners. The Repill pharmacy work is the centrepiece. AI work appears only as supporting range, after the backend skills and never ahead of them.

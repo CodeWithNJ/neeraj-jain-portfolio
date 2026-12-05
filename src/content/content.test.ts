@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { capabilities } from "./capabilities";
 import { experience } from "./experience";
@@ -123,6 +125,22 @@ describe("rule 2: no metrics outside experience.ts", () => {
     ...work.map((w) => [w.slug, w] as const),
   ] as const)("%s contains no performance metric", (_name, data) => {
     expect(json(data)).not.toMatch(ANY_METRIC);
+  });
+  // Case-study bodies: the "~90%" and "~75% / 2s / 500ms" figures are resume-only.
+  const bodies = join(process.cwd(), "src/content/work");
+  it.each(readdirSync(bodies).filter((f) => f.endsWith(".mdx")))(
+    "work/%s contains no performance metric",
+    (file) => {
+      const text = readFileSync(join(bodies, file), "utf8");
+      expect(text).not.toMatch(METRIC);
+      expect(text).not.toMatch(ANY_METRIC);
+    },
+  );
+
+  it("the body check catches the resume-only figures", () => {
+    for (const claim of ["~90% fewer", "~75% faster", "from 2s", "500ms"]) {
+      expect(claim).toMatch(ANY_METRIC);
+    }
   });
 });
 
