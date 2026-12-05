@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { profile } from "@/content/profile";
 import { parseBuildYear } from "@/lib/build-year";
+import { staticPages } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
+// Defaults only; every page sets its own title, canonical and OG via pageMetadata (src/lib/seo.ts).
+// metadataBase resolves the relative /og image URLs.
 export const metadata: Metadata = {
-  title: profile.name,
-  description: profile.positioning,
+  metadataBase: new URL(SITE_URL),
+  title: staticPages.home.title,
+  description: staticPages.home.description,
 };
 
 // Inlined by next.config.ts `env` at build time, so the year never changes on the client.
