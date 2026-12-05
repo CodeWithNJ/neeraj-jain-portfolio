@@ -19,7 +19,7 @@ const period = z
 /** Header navigation: site-relative paths only (fragments allowed, e.g. "/#selected-work"). */
 export const navItemSchema = z.strictObject({
   label: text,
-  href: z.string().regex(/^\/[a-z0-9\-/]*(#[a-z0-9-]+)?$/, "site path"),
+  href: z.string().regex(/^\/(?!\/)[a-z0-9\-/]*(#[a-z0-9-]+)?$/, "site path"),
 });
 
 /** A resume PDF in public/resume/. The first entry is the primary track. */

@@ -176,10 +176,10 @@ describe("profile.ts site links", () => {
   });
 
   it("rejects external nav links and resumes outside /resume/*.pdf", () => {
-    const external = [{ label: "X", href: "https://example.com" }];
-    expect(profileSchema.safeParse({ ...profile, nav: external }).success).toBe(
-      false,
-    );
+    for (const href of ["https://example.com", "//evil"]) {
+      const nav = [{ label: "X", href }];
+      expect(profileSchema.safeParse({ ...profile, nav }).success).toBe(false);
+    }
     const resumes = [{ ...profile.resumes[0], href: "/cv.docx" }];
     expect(profileSchema.safeParse({ ...profile, resumes }).success).toBe(
       false,

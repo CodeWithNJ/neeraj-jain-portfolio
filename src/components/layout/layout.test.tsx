@@ -1,8 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { profile } from "@/content/profile";
 import { Container } from "./Container";
-import { NavLinks, isCurrent } from "./NavLinks";
+import { NavLinks, NavList } from "./NavLinks";
 import { SiteFooter } from "./SiteFooter";
 import { SiteShell } from "./SiteShell";
 
@@ -37,16 +39,6 @@ describe("Container", () => {
 });
 
 describe("NavLinks", () => {
-  it.each([
-    ["/about", "/about", true],
-    ["/resume/print", "/resume", true],
-    ["/resumes", "/resume", false],
-    ["/", "/about", false],
-    ["/", "/#selected-work", false],
-  ])("isCurrent(%s, %s) is %s", (path, href, expected) => {
-    expect(isCurrent(path, href)).toBe(expected);
-  });
-
   it("marks only the current route with aria-current", () => {
     pathname.current = "/about";
     render(<NavLinks items={profile.nav} />);
@@ -59,6 +51,25 @@ describe("NavLinks", () => {
         "aria-current",
       );
     }
+  });
+
+  it("marks nothing on the home page, including the Work fragment link", () => {
+    render(<NavLinks items={profile.nav} />);
+    expect(document.querySelector("[aria-current]")).toBeNull();
+  });
+
+  it("renders the same links with nothing marked as the Suspense fallback", () => {
+    render(<NavList items={profile.nav} pathname={null} />);
+    expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual(
+      profile.nav.map((n) => n.label),
+    );
+    expect(document.querySelector("[aria-current]")).toBeNull();
+  });
+
+  it("keeps validated content (and zod) out of the client bundle", () => {
+    const source = readFileSync(join(__dirname, "NavLinks.tsx"), "utf8");
+    const contentImports = source.match(/^import(?! type).*@\/content\//gm);
+    expect(contentImports).toBeNull();
   });
 });
 
@@ -119,9 +130,10 @@ describe("SiteShell", () => {
       "Skip to content",
       profile.name,
       ...profile.nav.map((n) => n.label),
-      ...within(screen.getByRole("contentinfo"))
-        .getAllByRole("link")
-        .map((a) => a.textContent),
+      profile.email,
+      "CodeWithNJ on GitHub",
+      "LinkedIn",
+      ...profile.resumes.map((r) => r.label),
     ]);
     expect(order[0]).toHaveAttribute("href", "#main");
     expect(order[1]).toHaveAttribute("href", "/");

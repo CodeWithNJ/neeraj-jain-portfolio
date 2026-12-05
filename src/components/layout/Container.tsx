@@ -19,13 +19,12 @@ type ContainerProps = {
  */
 export function Container({
   width = "prose",
-  className = "",
+  className,
   children,
 }: ContainerProps) {
+  const classes = [WIDTHS[width], "mx-auto box-content px-6 sm:px-8 lg:px-12"];
   return (
-    <div
-      className={`${WIDTHS[width]} mx-auto box-content px-6 sm:px-8 lg:px-12 ${className}`}
-    >
+    <div className={[...classes, className].filter(Boolean).join(" ")}>
       {children}
     </div>
   );
