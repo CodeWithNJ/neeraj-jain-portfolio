@@ -5,8 +5,7 @@ import { work } from "@/content/work";
 import { SITE_URL } from "@/lib/site";
 import { config, proxy } from "./proxy";
 
-const request = (path: string) =>
-  new NextRequest(new URL(path, SITE_URL));
+const request = (path: string) => new NextRequest(new URL(path, SITE_URL));
 
 describe("proxy: real 404s for unknown case studies", () => {
   it.each(work)("lets /work/$slug through", ({ slug }) => {

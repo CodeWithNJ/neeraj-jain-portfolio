@@ -115,6 +115,11 @@ describe("page metadata", () => {
 });
 
 describe("OG image text", () => {
+  // The 1200×630 layout fits three lines at the smaller size: about 110 characters.
+  it.each(entries)("$path has a title that fits the image", ({ og }) => {
+    expect(og.title.length).toBeLessThanOrEqual(110);
+  });
+
   it.each(entries)("$path has no performance metric", ({ og }) => {
     expect(`${og.eyebrow ?? ""} ${og.title}`).not.toMatch(ANY_METRIC);
   });

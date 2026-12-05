@@ -27,15 +27,17 @@ const SERIF = "Source Serif 4";
 const MONO = "IBM Plex Mono";
 const HOST = new URL(SITE_URL).host;
 
+const key = (title: string, eyebrow: string) =>
+  JSON.stringify([title, eyebrow]);
 const allowed = new Set(
-  allSeoEntries().map(({ og }) => `${og.title}\n${og.eyebrow ?? ""}`),
+  allSeoEntries().map(({ og }) => key(og.title, og.eyebrow ?? "")),
 );
 
 export function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const title = params.get("title") ?? "";
   const eyebrow = params.get("eyebrow") ?? "";
-  if (!allowed.has(`${title}\n${eyebrow}`)) {
+  if (!allowed.has(key(title, eyebrow))) {
     return new Response("Unknown OG image", { status: 400 });
   }
 

@@ -46,6 +46,18 @@ describe("/work/[slug]", () => {
     },
   );
 
+  it.each(work)("embeds Article JSON-LD for $slug", async (record) => {
+    await renderPage(record.slug);
+    const scripts = document.querySelectorAll(
+      'script[type="application/ld+json"]',
+    );
+    expect(scripts).toHaveLength(1);
+    expect(JSON.parse(scripts[0].textContent ?? "")).toMatchObject({
+      "@type": "Article",
+      headline: record.problemHeadline,
+    });
+  });
+
   it.each(work)("titles the $slug page with its headline", async (record) => {
     const meta = await generateMetadata({
       params: Promise.resolve({ slug: record.slug }),

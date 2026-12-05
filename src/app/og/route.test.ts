@@ -28,6 +28,11 @@ describe("GET /og", () => {
       "a real title with a foreign eyebrow",
       ogImagePath({ title: "Neeraj Jain", eyebrow: "2s to 500ms" }),
     ],
+    [
+      "a real eyebrow with a foreign title",
+      ogImagePath({ title: "Anything", eyebrow: "Case study" }),
+    ],
+    ["an eyebrow with no title", "/og?eyebrow=Case+study"],
   ])("rejects %s with 400", async (_name, path) => {
     const res = await get(path);
     expect(res.status).toBe(400);
