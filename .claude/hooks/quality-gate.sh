@@ -4,6 +4,14 @@
 set -uo pipefail
 
 input="$(cat)"
+
+# Fail closed without jq, but keep the loop guard working so Claude can still stop.
+if ! command -v jq >/dev/null; then
+  grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true' <<<"$input" && exit 0
+  echo "quality-gate.sh: jq is required (sudo apt install -y jq); typecheck/lint/test did not run." >&2
+  exit 2
+fi
+
 project_dir="${CLAUDE_PROJECT_DIR:-.}"
 cd "$project_dir" || exit 0
 

@@ -3,8 +3,11 @@
 # Exit 2 = block the tool call; stderr is shown to Claude as the reason.
 set -uo pipefail
 
+# Fail closed: without jq (or with unparsable input) every rule below would be skipped.
+command -v jq >/dev/null || { echo "guard-git.sh: jq is required (sudo apt install -y jq)." >&2; exit 2; }
+
 input="$(cat)"
-cmd="$(jq -r '.tool_input.command // ""' <<<"$input")"
+cmd="$(jq -r '.tool_input.command // ""' <<<"$input")" || { echo "guard-git.sh: could not parse hook input." >&2; exit 2; }
 [[ -z "$cmd" ]] && exit 0
 
 project_dir="${CLAUDE_PROJECT_DIR:-$(jq -r '.cwd // "."' <<<"$input")}"
@@ -45,7 +48,7 @@ fi
 # 5. Secrets: don't let shell commands read env files (.env.example is allowed).
 # A reader command must start a shell segment: start, ; & | ( ` " '
 scan="${cmd//.env.example/}"
-env_re='(^|[;&|(`"'"'"'])[[:space:]]*(cat|less|more|head|tail|grep|sed|awk|source|\.)[[:space:]]+[^;&|]*\.env(\.[[:alnum:]_-]+)*([[:space:]"'"'"')`]|$)'
+env_re='(^|[;&|(`"'"'"'])[[:space:]]*(cat|less|more|head|tail|grep|sed|awk|source|\.)[[:space:]]+[^;&|]*\.env(\.[[:alnum:]_-]+)*([[:space:]"'"'"')`;&|<>*]|$)'
 [[ "$scan" =~ $env_re ]] && block "reading .env files is not allowed."
 
 exit 0
