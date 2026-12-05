@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     ),
     // Footer copyright year, fixed at build time. new Date() in render would fail under cacheComponents.
     BUILD_YEAR: String(new Date().getFullYear()),
+    // Sitemap lastModified (src/lib/build-time.ts), fixed at build time for the same reason.
+    BUILD_TIME: new Date().toISOString(),
   },
   /* config options here */
   cacheComponents: true,
