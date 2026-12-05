@@ -91,6 +91,12 @@ describe("Diagram (MDX wrapper)", () => {
 });
 
 describe("mdx-components registry", () => {
+  it("fails clearly if a body renders <ScopeRow /> without the page binding it", () => {
+    const Unbound = mdxComponents.ScopeRow;
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<Unbound />)).toThrow(/bound by the case-study page/);
+  });
+
   it("useMDXComponents returns the shared registry", () => {
     expect(useMDXComponents()).toBe(mdxComponents);
   });

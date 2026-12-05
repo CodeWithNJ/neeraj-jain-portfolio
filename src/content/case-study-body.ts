@@ -1,10 +1,13 @@
 import type { MDXContent } from "mdx/types";
+import type { CaseStudy } from "./schema";
 
 /**
- * Loads src/content/work/<slug>.mdx. Only pass a slug from work.ts: it becomes part of an import
- * path. work.ts stays the single source of truth; the .mdx file is the body and has no frontmatter.
+ * Loads src/content/work/<slug>.mdx for a work.ts record. It takes the record, not a string, so a
+ * raw route param can never reach the import path. The .mdx file is the body; it has no frontmatter.
  */
-export async function loadCaseStudyBody(slug: string): Promise<MDXContent> {
+export async function loadCaseStudyBody({
+  slug,
+}: CaseStudy): Promise<MDXContent> {
   const body = await import(`./work/${slug}.mdx`);
   return body.default;
 }

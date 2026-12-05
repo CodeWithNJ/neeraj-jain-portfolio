@@ -27,6 +27,16 @@ const PHONE = /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b|\+\d{1,3}[\s-]?\d{6,}/;
 
 const json = (value: unknown) => JSON.stringify(value);
 
+// Case-study bodies (src/content/work/<slug>.mdx). `prose` drops ESM import/export lines, so
+// code such as box coordinates isn't mistaken for copy. JSX props still count as copy.
+const BODIES = join(process.cwd(), "src/content/work");
+const bodyFiles = readdirSync(BODIES).filter((f) => f.endsWith(".mdx"));
+const prose = (file: string) =>
+  readFileSync(join(BODIES, file), "utf8")
+    .split("\n")
+    .filter((line) => !/^(import|export)\s/.test(line))
+    .join("\n");
+
 describe("content modules", () => {
   it.each([
     ["profile", profileSchema, profile],
@@ -127,15 +137,10 @@ describe("rule 2: no metrics outside experience.ts", () => {
     expect(json(data)).not.toMatch(ANY_METRIC);
   });
   // Case-study bodies: the "~90%" and "~75% / 2s / 500ms" figures are resume-only.
-  const bodies = join(process.cwd(), "src/content/work");
-  it.each(readdirSync(bodies).filter((f) => f.endsWith(".mdx")))(
-    "work/%s contains no performance metric",
-    (file) => {
-      const text = readFileSync(join(bodies, file), "utf8");
-      expect(text).not.toMatch(METRIC);
-      expect(text).not.toMatch(ANY_METRIC);
-    },
-  );
+  it.each(bodyFiles)("work/%s contains no performance metric", (file) => {
+    expect(prose(file)).not.toMatch(METRIC);
+    expect(prose(file)).not.toMatch(ANY_METRIC);
+  });
 
   it("the body check catches the resume-only figures", () => {
     for (const claim of ["~90% fewer", "~75% faster", "from 2s", "500ms"]) {
@@ -151,6 +156,9 @@ describe("rule 1: MyOperator copy names no client industry", () => {
     profile.bioShort
       .split(/(?<=\.)\s+/)
       .filter((s) => s.includes("MyOperator")),
+    work
+      .filter((w) => w.employer === "MyOperator")
+      .map((w) => prose(`${w.slug}.mdx`)),
   ];
 
   it("has MyOperator copy to check", () => {
@@ -202,6 +210,10 @@ describe("all content", () => {
     expect(json({ profile, capabilities, work, experience })).not.toMatch(
       PHONE,
     );
+  });
+
+  it.each(bodyFiles)("work/%s contains no phone number", (file) => {
+    expect(prose(file)).not.toMatch(PHONE);
   });
 
   it("the phone check catches an Indian mobile number", () => {

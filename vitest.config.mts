@@ -4,8 +4,8 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [
-    // Compiles the case-study .mdx bodies for tests. Next compiles them with @next/mdx;
-    // pages pass `components` explicitly, so both render the same tree.
+    // Compiles the case-study .mdx bodies for tests (Next uses @next/mdx). No providerImportSource,
+    // so tests exercise the explicit `components` prop that pages pass, not useMDXComponents.
     { enforce: "pre", ...mdx() },
     react({ include: /\.(mdx|jsx|tsx)$/ }),
   ],

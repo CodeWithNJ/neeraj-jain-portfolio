@@ -6,8 +6,8 @@ All site copy lives in `src/content/` as typed data. Each module checks its data
 
 - One MDX file per `work.ts` record at `src/content/work/<slug>.mdx`. A test fails on a missing body or an orphan file.
 - **No frontmatter.** Every piece of metadata (headline, stack, scope, dates) lives in `work.ts`. Bodies hold prose and components only.
-- Rule 2 applies to bodies: the same metric checks run over every `.mdx` file.
-- `<ScopeRow />` takes no props in MDX; the page fills it from the record. Outside production it throws on a performance claim.
+- Rules 1 and 2 and the phone check apply to bodies: the tests read every `.mdx` file (minus its `import`/`export` lines; JSX props still count as copy).
+- `<ScopeRow />` takes no props in MDX; the page fills it from the record. It throws on a performance claim in `next dev` and Vitest, not in `next build`, so the page test that renders every record is what enforces it.
 - Import helpers with relative paths (`../../components/diagram`): the `@/` alias doesn't resolve inside `.mdx` under Vitest.
 
 ## Positioning

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type FigureProps = {
   /** CSS aspect ratio, e.g. "16 / 9". Reserves the space before content loads (no layout shift). */
-  ratio: string;
+  ratio: `${number} / ${number}`;
   caption: string;
   children: ReactNode;
 };

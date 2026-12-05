@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 // The base elements MDX emits, mapped to token classes. Correct and readable, not designed (PORT-13).
@@ -33,7 +34,13 @@ export const elements = {
     />
   ),
   // Underlined: in running text, colour alone must not be what marks a link (WCAG 1.4.1).
-  a: (props: ComponentProps<"a">) => <a className="underline" {...props} />,
+  // Site-relative links use next/link (client navigation, no full reload).
+  a: ({ href = "", ...props }: ComponentProps<"a">) =>
+    href.startsWith("/") ? (
+      <Link href={href} className="underline" {...props} />
+    ) : (
+      <a href={href} className="underline" {...props} />
+    ),
   strong: (props: ComponentProps<"strong">) => (
     <strong className="font-semibold" {...props} />
   ),

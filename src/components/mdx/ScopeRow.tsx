@@ -17,12 +17,24 @@ function facts({ scope, stack }: CaseStudy): Fact[] {
 }
 
 /**
+ * Registered in place of ScopeRow so a body rendered without the page's binding fails with a
+ * clear message instead of "cannot read properties of undefined".
+ */
+export function UnboundScopeRow(): never {
+  throw new Error(
+    "<ScopeRow /> must be bound by the case-study page (componentsFor in app/work/[slug]).",
+  );
+}
+
+/**
  * 3–4 labelled scope facts from a work.ts record. In MDX, write `<ScopeRow />`: the case-study
  * page binds it to the current record. It never takes free-form values, only the record.
  */
 export function ScopeRow({ work }: { work: CaseStudy }) {
   const rows = facts(work);
 
+  // Runs in `next dev` and Vitest, not in `next build` (NODE_ENV is production there). The page
+  // test renders every work.ts record, so that test is what enforces this; keep it.
   if (process.env.NODE_ENV !== "production") {
     const claim = rows
       .flatMap((f) => f.value)

@@ -1,7 +1,7 @@
 import { anchor, box } from "../../components/diagram";
 
-export const a = box(2, 3, 18);
-export const b = box(36, 3, 18);
+export const stepA = box(2, 3, 18);
+export const stepB = box(36, 3, 18);
 
 Placeholder body. This paragraph stands in for the case study, which Neeraj will write. It exists to prove that the body renders inside the page.
 
@@ -12,7 +12,7 @@ Another placeholder paragraph, so the body has more than one block of running te
 <Callout>Placeholder note. A callout holds a single caveat or aside.</Callout>
 
 <Figure
-  ratio="3 / 1"
+  ratio="14 / 3"
   caption="Placeholder diagram: step A hands off to step B."
 >
   <Diagram
@@ -21,13 +21,17 @@ Another placeholder paragraph, so the body has more than one block of running te
     width={448}
     height={96}
   >
-    <Node {...a} label="Step A" />
-    <Node {...b} label="Step B" emphasis />
-    <Edge from={anchor(a, "right")} to={anchor(b, "left")} label="hand-off" />
+    <Node {...stepA} label="Step A" />
+    <Node {...stepB} label="Step B" emphasis />
+    <Edge
+      from={anchor(stepA, "right")}
+      to={anchor(stepB, "left")}
+      label="hand-off"
+    />
   </Diagram>
 </Figure>
 
-## Placeholder section
+## Placeholder for pharmacy-catalog-data-model
 
 A placeholder list, to exercise the base elements:
 

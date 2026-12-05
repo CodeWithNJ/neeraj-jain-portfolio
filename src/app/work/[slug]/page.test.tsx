@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { work } from "@/content/work";
-import Page, { generateStaticParams } from "./page";
+import Page, { generateMetadata, generateStaticParams } from "./page";
 
 const renderPage = async (slug: string) =>
   render(await Page({ params: Promise.resolve({ slug }) }));
@@ -24,11 +24,33 @@ describe("/work/[slug]", () => {
     },
   );
 
-  it("binds <ScopeRow /> in a body to that page's record", async () => {
-    const record = work[0];
-    await renderPage(record.slug);
-    const scope = screen.getByRole("group", { name: "Scope" });
-    expect(within(scope).getByText(record.scope.duration)).toBeInTheDocument();
+  // Each placeholder body names its own slug in an h2, so a wrong slug-to-file mapping fails.
+  it.each(work)("loads the $slug body and no other", async ({ slug }) => {
+    await renderPage(slug);
+    const h2 = screen.getByRole("heading", { level: 2 });
+    expect(h2).toHaveTextContent(slug);
+    for (const other of work.filter((w) => w.slug !== slug)) {
+      expect(h2).not.toHaveTextContent(other.slug);
+    }
+  });
+
+  it.each(work)(
+    "binds <ScopeRow /> in the $slug body to that record",
+    async (record) => {
+      await renderPage(record.slug);
+      const scope = screen.getByRole("group", { name: "Scope" });
+      expect(scope).toHaveTextContent(record.scope.whatIOwned[0]);
+      for (const other of work.filter((w) => w !== record)) {
+        expect(scope).not.toHaveTextContent(other.scope.whatIOwned[0]);
+      }
+    },
+  );
+
+  it.each(work)("titles the $slug page with its headline", async (record) => {
+    const meta = await generateMetadata({
+      params: Promise.resolve({ slug: record.slug }),
+    });
+    expect(meta.title).toBe(record.problemHeadline);
   });
 
   it("uses every shared component across the placeholder bodies", async () => {
