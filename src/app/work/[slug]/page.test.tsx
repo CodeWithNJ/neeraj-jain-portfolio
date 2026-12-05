@@ -50,7 +50,10 @@ describe("/work/[slug]", () => {
     const meta = await generateMetadata({
       params: Promise.resolve({ slug: record.slug }),
     });
-    expect(meta.title).toBe(record.problemHeadline);
+    expect(meta.title).toEqual({
+      absolute: `${record.problemHeadline} — Neeraj Jain`,
+    });
+    expect(meta.description).toBe(record.summary);
   });
 
   it("uses every shared component across the placeholder bodies", async () => {
