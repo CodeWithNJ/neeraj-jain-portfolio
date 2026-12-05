@@ -5,7 +5,7 @@ Personal portfolio of Neeraj Jain. Public repo, public site. Recruiters and engi
 ## Stack
 
 - Next.js (App Router) + TypeScript (strict) + React Server Components by default
-- Styling: <!-- TODO(claude-code): Tailwind version actually installed -->
+- Styling: Tailwind CSS 4 (CSS-first: `@import "tailwindcss"` in `src/app/globals.css`, no `tailwind.config`; Turbopack loader `@tailwindcss/turbopack`)
 - Tests: Vitest + React Testing Library (unit/component)
 - Observability: Sentry (`@sentry/nextjs`) — errors, tracing, logs
 - Hosting: Vercel (prod = `main`, previews = PRs and `develop`). Domain: neerajjain.dev
@@ -15,7 +15,7 @@ Personal portfolio of Neeraj Jain. Public repo, public site. Recruiters and engi
 
 - `npm run dev` — local dev server
 - `npm run lint` — ESLint
-- `npm run typecheck` — `tsc --noEmit`
+- `npm run typecheck` — `next typegen && tsc --noEmit` (typegen creates Next's route types on a clean checkout)
 - `npm run test` — Vitest, single run
 - `npm run build` — production build (also catches RSC/route errors)
 - `npm run format` — Prettier write
@@ -25,12 +25,11 @@ Definition of done for any change: lint, typecheck, test and build all pass loca
 ## Architecture boundaries
 
 - `src/app/` — routes only: layouts, pages, metadata, route handlers. Keep logic out.
-- `src/components/` — presentational components. Client components only when they need state/effects/browser APIs; mark with `"use client"` at the top.
-- `src/content/` — portfolio content (projects, experience) as typed data or MDX. Content changes never require component changes.
 - `src/lib/` — pure utilities and data access. No React imports.
+- `src/components/` (create when first needed) — presentational components. Client components only when they need state/effects/browser APIs; mark with `"use client"` at the top.
+- `src/content/` (create when first needed) — portfolio content (projects, experience) as typed data or MDX. Content changes never require component changes.
+- Tests sit next to the code as `*.test.ts(x)`.
 - Details and decisions: `docs/architecture.md`. Observability rules: `docs/observability.md`.
-
-<!-- TODO(claude-code): confirm folders after scaffold; delete lines that don't match reality -->
 
 ## Conventions (non-default only)
 
@@ -63,7 +62,7 @@ Definition of done for any change: lint, typecheck, test and build all pass loca
 
 ## Sentry
 
-- SDK config lives in the files the Sentry wizard generated (`instrumentation*.ts`, `sentry.*.config.ts`, `next.config.*`). Don't hand-roll a second init.
+- SDK config lives in the files the Sentry wizard generated (`src/instrumentation*.ts`, `sentry.*.config.ts`, `next.config.ts`); shared init options are in `src/lib/sentry.ts`. Don't hand-roll a second init.
 - `environment` and `release` must be set; release = commit SHA (injected by the Sentry build plugin). PII off.
 - Bug from Sentry → `/triage-sentry <issue-id>`: Linear ticket → failing test reproducing it → fix.
 

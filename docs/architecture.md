@@ -12,12 +12,18 @@ Loaded on demand. Keep it current; delete what stops being true.
 
 - Static by default (SSG). Server Components unless interactivity is needed.
 - No database. No auth. No server state.
-
-<!-- TODO(claude-code): note any route handler (e.g. contact form) and its validation + rate limiting -->
+- No route handlers yet. A new one (e.g. a contact form) must document its input validation and rate limiting here.
+- `/monitoring` is not ours: it's the Sentry `tunnelRoute` rewrite that forwards browser events past ad-blockers. Keep middleware from matching it.
 
 ## Layout
 
-<!-- TODO(claude-code): fill after scaffold with the real tree, 1 line per folder -->
+- `src/app/` — routes: `layout.tsx`, `page.tsx` (+ `page.test.tsx`), `global-error.tsx` (Sentry error boundary), `globals.css`.
+- `src/lib/` — pure utilities; `sentry.ts` holds the shared Sentry init options (+ tests).
+- `src/instrumentation.ts`, `src/instrumentation-client.ts` — Sentry hooks for server/edge and browser.
+- `public/` — static assets served from `/`.
+- `docs/` — architecture and observability notes.
+- `.claude/`, `.github/` — agent kit (settings, hooks, skills, reviewer) and CI + PR template.
+- Root config — `next.config.ts`, `sentry.{server,edge}.config.ts`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.nvmrc`.
 
 ## Decisions (ADR-lite)
 
