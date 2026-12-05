@@ -19,7 +19,7 @@ Loaded on demand. Keep it current; delete what stops being true.
 ## Layout
 
 - `src/app/` — routes: `layout.tsx`, `page.tsx` (+ `page.test.tsx`), `global-error.tsx` (Sentry error boundary), `robots.ts`, `sitemap.ts`, `dev/tokens/page.dev.tsx` (dev only); `globals.css` (design tokens) and `fonts.ts` (next/font).
-- `src/components/` — presentational components; `diagram/` holds the SVG architecture-diagram primitives.
+- `src/components/` — presentational components; `layout/` holds the site shell (`SiteShell`, `SiteHeader`, `NavLinks`, `SiteFooter`, `Container`); `diagram/` holds the SVG architecture-diagram primitives. `NavLinks` is the shell's only client component.
 - `src/content/` — site copy as Zod-validated data (`schema.ts`, `profile`, `capabilities`, `work`, `experience`); rules in `content.md`.
 - `src/lib/` — pure utilities: `sentry.ts` (shared Sentry init options), `design-tokens.ts` (token parsing, WCAG contrast), `site.ts` (site URL); each with tests.
 - `src/instrumentation.ts`, `src/instrumentation-client.ts` — Sentry hooks for server/edge and browser.

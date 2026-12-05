@@ -1,22 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { profile } from "@/content/profile";
 import Home from "./page";
 
-describe("Home page", () => {
-  it("renders a main landmark with a single top-level heading", () => {
+describe("Home page (placeholder)", () => {
+  it("renders exactly one h1", () => {
     render(<Home />);
-
-    const main = screen.getByRole("main");
-    expect(main).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      profile.name,
+    );
   });
 
-  it("gives every image alt text", () => {
+  it("leaves the main landmark to the root layout", () => {
     render(<Home />);
-
-    for (const img of screen.getAllByRole("img")) {
-      expect(img).toHaveAttribute("alt");
-      expect(img.getAttribute("alt")).not.toBe("");
-    }
+    expect(screen.queryByRole("main")).toBeNull();
   });
 });
