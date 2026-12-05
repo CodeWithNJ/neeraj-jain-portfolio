@@ -70,6 +70,13 @@ describe("scale tokens", () => {
     ]);
   });
 
+  it("has exactly the two layout widths", () => {
+    expect(tokensIn(tokens, "--container-")).toEqual([
+      { name: "--container-reading", value: "45rem" },
+      { name: "--container-wide", value: "68.75rem" },
+    ]);
+  });
+
   it("gives every type step a line height", () => {
     const steps = tokensIn(tokens, "--text-").map((t) => t.name);
     expect(steps).toEqual(
