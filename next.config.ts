@@ -2,7 +2,13 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import { resolveSentryEnvironment } from "./src/lib/sentry";
 
+// Files named *.dev.tsx (e.g. src/app/dev/tokens/page.dev.tsx) are routes only under
+// `next dev`. `next build` doesn't treat them as pages, so /dev/* never ships.
+const isDev = process.env.NODE_ENV === "development";
+const pageExtensions = ["tsx", "ts", "jsx", "js"];
+
 const nextConfig: NextConfig = {
+  pageExtensions: isDev ? ["dev.tsx", ...pageExtensions] : pageExtensions,
   env: {
     // Inlined at build time so client, server and edge agree (docs/observability.md).
     NEXT_PUBLIC_SENTRY_ENVIRONMENT: resolveSentryEnvironment(
