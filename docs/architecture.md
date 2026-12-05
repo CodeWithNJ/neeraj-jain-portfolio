@@ -14,6 +14,7 @@ Loaded on demand. Keep it current; delete what stops being true.
 - No database. No auth. No server state.
 - No route handlers yet, only static metadata routes (`robots.ts`, `sitemap.ts`). A new handler (e.g. a contact form) must document its input validation and rate limiting here.
 - Dev-only routes are named `page.dev.tsx` (e.g. `/dev/tokens`). `pageExtensions` in `next.config.ts` includes `dev.tsx` only under `next dev`, so `next build` never ships them. Keep them out of the sitemap.
+- `src/proxy.ts` matches only `/work/:slug` and rewrites unknown slugs to the not-found page with a real 404. Under `cacheComponents` the page's own `notFound()` runs after the shell is sent, so the status would be 200.
 - `/monitoring` is not ours: it's the Sentry `tunnelRoute` rewrite that forwards browser events past ad-blockers. Keep middleware from matching it.
 
 ## Layout
