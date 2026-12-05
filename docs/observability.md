@@ -4,7 +4,7 @@
 
 - SDK: `@sentry/nextjs`, installed via `npx @sentry/wizard@latest -i nextjs`. The wizard owns `instrumentation*.ts`, `sentry.*.config.ts` and the `next.config.*` wrapper. Edit those; never add a second init.
 - Enabled: errors, tracing, logs. Session Replay: off by default (enable only with masking on).
-- `sendDefaultPii: false`. Scrub emails/phones from events in `beforeSend` if a contact form is added.
+- PII off. SDK v11 replaced `sendDefaultPii` with `dataCollection` and collects everything unless told otherwise, so `src/lib/sentry.ts` sets Sentry's documented "v10 defaults" baseline (no user info, cookies or bodies). All three inits share these options. Scrub emails/phones from events in `beforeSend` if a contact form is added.
 
 ## Environments & releases
 
