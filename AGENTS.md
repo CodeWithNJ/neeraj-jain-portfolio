@@ -27,9 +27,9 @@ Definition of done for any change: lint, typecheck, test and build all pass loca
 - `src/app/` — routes only: layouts, pages, metadata, route handlers. Keep logic out.
 - `src/lib/` — pure utilities and data access. No React imports.
 - `src/components/` (create when first needed) — presentational components. Client components only when they need state/effects/browser APIs; mark with `"use client"` at the top.
-- `src/content/` (create when first needed) — portfolio content (projects, experience) as typed data or MDX. Content changes never require component changes.
+- `src/content/` — portfolio content (projects, experience) as typed data or MDX. Content changes never require component changes.
 - Tests sit next to the code as `*.test.ts(x)`.
-- Details and decisions: `docs/architecture.md`. Observability rules: `docs/observability.md`.
+- Details and decisions: `docs/architecture.md`. Observability rules: `docs/observability.md`. Content rules (no client names; metrics only on /resume): `docs/content.md`.
 
 ## Conventions (non-default only)
 
