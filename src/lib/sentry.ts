@@ -43,7 +43,10 @@ const PII_SAFE_DATA_COLLECTION = {
 export function resolveSentryEnvironment(
   vercelTargetEnv: string | undefined,
 ): SentryEnvironment {
-  if (!vercelTargetEnv) return "development";
+  // `vercel dev` / `vercel env pull` set "development": still a local build.
+  if (!vercelTargetEnv || vercelTargetEnv === "development") {
+    return "development";
+  }
   return vercelTargetEnv === "production" ? "production" : "preview";
 }
 

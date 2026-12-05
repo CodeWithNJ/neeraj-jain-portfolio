@@ -8,6 +8,7 @@ describe("resolveSentryEnvironment", () => {
   it.each([
     [undefined, "development"],
     ["", "development"],
+    ["development", "development"],
     ["preview", "preview"],
     ["staging", "preview"],
     ["production", "production"],
@@ -17,6 +18,11 @@ describe("resolveSentryEnvironment", () => {
 });
 
 describe("getSentryOptions", () => {
+  it("stays disabled after `vercel env pull` (target env development)", () => {
+    const env = resolveSentryEnvironment("development");
+    expect(getSentryOptions(DSN, env).enabled).toBe(false);
+  });
+
   it("is disabled locally", () => {
     const options = getSentryOptions(DSN, "development");
     expect(options.enabled).toBe(false);
