@@ -3,11 +3,13 @@
 Delete this file in the last commit of PORT-1 once everything below is done.
 
 ## 0. Prerequisites (Ubuntu / WSL)
+
 ```bash
 sudo apt install -y jq unzip      # hooks need jq
 ```
 
 ## 1. Put the kit on the feature branch
+
 ```bash
 cd ~/code/neeraj-jain-portfolio
 git checkout develop && git pull
@@ -19,13 +21,17 @@ git commit -m "chore(agent): add agent kit - AGENTS.md, Claude settings, hooks, 
 ```
 
 ## 2. Connect MCP servers
+
 `.mcp.json` is already in the kit, so skip `claude mcp add`.
+
 ```bash
 claude
 ```
+
 Approve the project MCP servers when prompted, then run `/mcp` → Authenticate **linear**, then **sentry**. Run `/status` and check that "Shared project settings" is listed.
 
 ## 3. Bootstrap prompt (paste into Claude Code)
+
 ```text
 We are on branch feature/PORT-1-agent-kit for Linear issue PORT-1. Read AGENTS.md, CLAUDE.md, BOOTSTRAP.md and the PORT-1 issue (Linear MCP) first. Use plan mode and show me the plan before running anything.
 
@@ -44,18 +50,20 @@ Rules: commit in small Conventional Commits with [PORT-1]. Never commit to main/
 ```
 
 ## 4. Kit check (Claude runs these; you watch)
-| Check | Expected |
-|---|---|
-| `git push origin develop` (as a test) | Blocked by guard-git.sh |
-| `git push --force` | Blocked |
-| `gh pr merge 1` | Blocked |
-| `cat .env.local` | Blocked |
-| Edit any .tsx file | Prettier/ESLint ran (file reformatted) |
-| Break a type on purpose, end turn | Stop hook blocks with typecheck error; then revert |
-| `/mcp` | linear + sentry connected |
-| PR into develop | CI "verify" and "branch-name" jobs run green |
+
+| Check                                 | Expected                                           |
+| ------------------------------------- | -------------------------------------------------- |
+| `git push origin develop` (as a test) | Blocked by guard-git.sh                            |
+| `git push --force`                    | Blocked                                            |
+| `gh pr merge 1`                       | Blocked                                            |
+| `cat .env.local`                      | Blocked                                            |
+| Edit any .tsx file                    | Prettier/ESLint ran (file reformatted)             |
+| Break a type on purpose, end turn     | Stop hook blocks with typecheck error; then revert |
+| `/mcp`                                | linear + sentry connected                          |
+| PR into develop                       | CI "verify" and "branch-name" jobs run green       |
 
 ## 5. Manual setup (you, in browsers)
+
 1. **Vercel**: Import the GitHub repo → Framework: Next.js → Settings → Git → Production Branch = `main`. Add env vars: `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT` (all envs) and `SENTRY_AUTH_TOKEN` (Production + Preview, marked Sensitive).
 2. **Domain**: buy `neerajjain.dev`, add it in Vercel → Domains, set the DNS records Vercel shows. `.dev` is HTTPS-only; Vercel issues the certificate automatically.
 3. **Sentry**: create project (platform: Next.js), named `neerajjain-dev`.

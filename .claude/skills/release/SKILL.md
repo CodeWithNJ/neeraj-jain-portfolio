@@ -18,4 +18,4 @@ Prepare release $ARGUMENTS.
    - Tag: `git checkout main && git pull && git tag -a v$ARGUMENTS -m "v$ARGUMENTS" && git push origin v$ARGUMENTS`
    - Open and merge a PR from `main` (or the release branch) back into `develop`.
    - Confirm the Vercel production deploy and the new release in Sentry.
-Never tag, merge or deploy yourself.
+     Never tag, merge or deploy yourself.
