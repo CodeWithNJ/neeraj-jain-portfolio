@@ -12,17 +12,19 @@ Loaded on demand. Keep it current; delete what stops being true.
 
 - Static by default (SSG). Server Components unless interactivity is needed.
 - No database. No auth. No server state.
-- No route handlers yet. A new one (e.g. a contact form) must document its input validation and rate limiting here.
+- No route handlers yet, only static metadata routes (`robots.ts`, `sitemap.ts`). A new handler (e.g. a contact form) must document its input validation and rate limiting here.
+- Dev-only routes are named `page.dev.tsx` (e.g. `/dev/tokens`). `pageExtensions` in `next.config.ts` includes `dev.tsx` only under `next dev`, so `next build` never ships them. Keep them out of the sitemap.
 - `/monitoring` is not ours: it's the Sentry `tunnelRoute` rewrite that forwards browser events past ad-blockers. Keep middleware from matching it.
 
 ## Layout
 
-- `src/app/` — routes: `layout.tsx`, `page.tsx` (+ `page.test.tsx`), `global-error.tsx` (Sentry error boundary), `globals.css`.
+- `src/app/` — routes: `layout.tsx`, `page.tsx` (+ `page.test.tsx`), `global-error.tsx` (Sentry error boundary), `robots.ts`, `sitemap.ts`, `dev/tokens/page.dev.tsx` (dev only); `globals.css` (design tokens) and `fonts.ts` (next/font).
+- `src/components/` — presentational components; `diagram/` holds the SVG architecture-diagram primitives.
 - `src/content/` — site copy as Zod-validated data (`schema.ts`, `profile`, `capabilities`, `work`, `experience`); rules in `content.md`.
-- `src/lib/` — pure utilities; `sentry.ts` holds the shared Sentry init options (+ tests).
+- `src/lib/` — pure utilities: `sentry.ts` (shared Sentry init options), `design-tokens.ts` (token parsing, WCAG contrast), `site.ts` (site URL); each with tests.
 - `src/instrumentation.ts`, `src/instrumentation-client.ts` — Sentry hooks for server/edge and browser.
 - `public/` — static assets served from `/`; `public/resume/` holds the resume PDFs.
-- `docs/` — architecture and observability notes.
+- `docs/` — architecture, observability, content and design-system notes.
 - `.claude/`, `.github/` — agent kit (settings, hooks, skills, reviewer) and CI + PR template.
 - Root config — `next.config.ts`, `sentry.{server,edge}.config.ts`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.nvmrc`.
 

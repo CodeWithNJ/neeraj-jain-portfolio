@@ -1,8 +1,11 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
+import { pageExtensionsFor } from "./src/lib/page-extensions";
 import { resolveSentryEnvironment } from "./src/lib/sentry";
 
+// *.dev.tsx pages (e.g. /dev/tokens) exist only under `next dev`; see src/lib/page-extensions.ts.
 const nextConfig: NextConfig = {
+  pageExtensions: pageExtensionsFor(process.env.NODE_ENV),
   env: {
     // Inlined at build time so client, server and edge agree (docs/observability.md).
     NEXT_PUBLIC_SENTRY_ENVIRONMENT: resolveSentryEnvironment(
