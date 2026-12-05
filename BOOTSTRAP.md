@@ -66,6 +66,6 @@ Rules: commit in small Conventional Commits with [PORT-1]. Never commit to main/
 
 1. **Vercel**: Import the GitHub repo → Framework: Next.js → Settings → Git → Production Branch = `main`. Add env vars: `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT` (all envs) and `SENTRY_AUTH_TOKEN` (Production + Preview, marked Sensitive).
 2. **Domain**: buy `neerajjain.dev`, add it in Vercel → Domains, set the DNS records Vercel shows. `.dev` is HTTPS-only; Vercel issues the certificate automatically.
-3. **Sentry**: create project (platform: Next.js), named `neerajjain-dev`.
+3. **Sentry**: project `nj-personal-portfolio` (platform: Next.js) in org `nj-pc`, created by the wizard. Set `SENTRY_ORG=nj-pc` and `SENTRY_PROJECT=nj-personal-portfolio` in Vercel.
 4. **GitHub ruleset** on `main` and `develop`: after the first CI run, add "Require status checks: verify, branch-name".
 5. **Linear**: Settings → Integrations → GitHub → connect repo so PRs auto-link and move issues.

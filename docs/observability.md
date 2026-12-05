@@ -6,13 +6,19 @@
 - Enabled: errors, tracing, logs. Session Replay: off by default (enable only with masking on).
 - PII off. SDK v11 replaced `sendDefaultPii` with `dataCollection` and collects everything unless told otherwise, so `src/lib/sentry.ts` sets Sentry's documented "v10 defaults" baseline (no user info, cookies or bodies). All three inits share these options. Scrub emails/phones from events in `beforeSend` if a contact form is added.
 
+## Project
+
+- Sentry org `nj-pc`, project `nj-personal-portfolio`. Vercel reads them from `SENTRY_ORG` / `SENTRY_PROJECT`; they are not hardcoded.
+
 ## Environments & releases
+
+`release` is the commit SHA, detected and injected by the Sentry build plugin. Don't set it in `Sentry.init`.
 
 | Where                           | `environment` | `release`                             |
 | ------------------------------- | ------------- | ------------------------------------- |
 | Local                           | `development` | none (events dropped or sampled to 0) |
 | Vercel preview (PRs, `develop`) | `preview`     | git SHA                               |
-| Vercel production (`main`)      | `production`  | `vX.Y.Z` tag / SHA                    |
+| Vercel production (`main`)      | `production`  | commit SHA                            |
 
 ## Secrets
 

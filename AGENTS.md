@@ -64,7 +64,7 @@ Definition of done for any change: lint, typecheck, test and build all pass loca
 ## Sentry
 
 - SDK config lives in the files the Sentry wizard generated (`instrumentation*.ts`, `sentry.*.config.ts`, `next.config.*`). Don't hand-roll a second init.
-- `environment` and `release` must be set (release = git tag on production). PII off.
+- `environment` and `release` must be set; release = commit SHA (injected by the Sentry build plugin). PII off.
 - Bug from Sentry → `/triage-sentry <issue-id>`: Linear ticket → failing test reproducing it → fix.
 
 ## When unsure
