@@ -29,7 +29,7 @@ Definition of done for any change: lint, typecheck, test and build all pass loca
 - `src/components/` (create when first needed) — presentational components. Client components only when they need state/effects/browser APIs; mark with `"use client"` at the top.
 - `src/content/` — portfolio content (projects, experience) as typed data or MDX. Content changes never require component changes.
 - Tests sit next to the code as `*.test.ts(x)`.
-- Details and decisions: `docs/architecture.md`. Observability rules: `docs/observability.md`. Content rules (no client names; metrics only on /resume): `docs/content.md`.
+- Details and decisions: `docs/architecture.md`. Observability rules: `docs/observability.md`. Content rules (no client names; metrics only on /resume): `docs/content.md`. Design rules: `docs/design-system.md`.
 
 ## Conventions (non-default only)
 
@@ -37,6 +37,7 @@ Definition of done for any change: lint, typecheck, test and build all pass loca
 - No `any`. No `// @ts-ignore`. If a type is hard, ask.
 - No new dependency without approval. Before proposing one: confirm it exists on npm, is maintained, has the expected publisher, and the lockfile updates.
 - Images via `next/image`; fonts via `next/font`. No external CDNs.
+- Styling uses design tokens only (`src/app/globals.css`, `docs/design-system.md`): no raw colour values elsewhere, weights 400/600 only, no shadows or gradients. A test enforces it.
 - Accessibility is a requirement: semantic HTML, labelled controls, visible focus, colour contrast AA.
 - Copy (bio, case studies) is written by Neeraj. Edit for clarity only; never invent achievements, metrics, employers or dates.
 
