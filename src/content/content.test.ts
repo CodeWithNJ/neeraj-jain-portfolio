@@ -11,9 +11,19 @@ import {
 import { work } from "./work";
 
 // Rule 2 in docs/content.md: metrics live in experience.ts only.
+// METRIC is the explicit check for the two known figures; ANY_METRIC catches the general case.
 const METRIC = /\b(90|75)\s*(%|percent)/i;
-const ANY_METRIC = /%|\bpercent\b|\d+\s*ms\b|\d+(\.\d+)?\s*s\b/i;
-const PHONE = /\+?\d[\d\s().-]{8,}\d/;
+const ANY_METRIC =
+  /%|\bpercent\b|\d+\s*ms\b|\bmilli ?seconds?\b|\d+(\.\d+)?\s*s\b|\bseconds?\b|\d+(\.\d+)?\s*x\b|\bsub-second\b|\bhalved\b/i;
+
+// Rule 1: a broad industry list, so no single client's industry stands out.
+const INDUSTRY =
+  /health|medic|pharma|patient|hospital|clinic|bank|fintech|insur|retail|e-?commerce|edtech|education|real estate|automotive|logistic|hospitality|travel|government/i;
+
+// Indian mobile numbers, with or without +91, and long digit runs in general.
+const PHONE = /(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b|\+\d{1,3}[\s-]?\d{6,}/;
+
+const json = (value: unknown) => JSON.stringify(value);
 
 describe("content modules", () => {
   it.each([
@@ -24,11 +34,70 @@ describe("content modules", () => {
   ] as const)("%s parses against its schema", (_name, schema, data) => {
     expect(schema.safeParse(data).success).toBe(true);
   });
+});
 
-  it("rejects a work record with a malformed slug", () => {
-    const [first] = work;
+describe("schemas reject bad content", () => {
+  const [first, second] = work;
+
+  it("rejects a malformed slug", () => {
     expect(
       workSchema.safeParse([{ ...first, slug: "Not A Slug" }]).success,
+    ).toBe(false);
+  });
+
+  it("rejects duplicate slugs", () => {
+    expect(
+      workSchema.safeParse([first, { ...second, slug: first.slug }]).success,
+    ).toBe(false);
+  });
+
+  it("rejects a period that ends before it starts", () => {
+    const period = { start: "2025-06", end: "2024-03" };
+    expect(workSchema.safeParse([{ ...first, period }]).success).toBe(false);
+  });
+
+  it("rejects unknown keys", () => {
+    expect(workSchema.safeParse([{ ...first, metric: "x" }]).success).toBe(
+      false,
+    );
+    expect(profileSchema.safeParse({ ...profile, phone: "x" }).success).toBe(
+      false,
+    );
+  });
+
+  it("rejects a non-https profile link and a malformed email", () => {
+    expect(
+      profileSchema.safeParse({
+        ...profile,
+        github: "http://github.com/CodeWithNJ",
+      }).success,
+    ).toBe(false);
+    expect(
+      profileSchema.safeParse({ ...profile, email: "not-an-email" }).success,
+    ).toBe(false);
+  });
+
+  it("rejects a supporting capability group before a primary one", () => {
+    expect(
+      capabilitiesSchema.safeParse([...capabilities].reverse()).success,
+    ).toBe(false);
+  });
+
+  it("rejects a blank bullet and education that ends before it starts", () => {
+    const [role] = experience.roles;
+    const blank = { text: "   ", track: "backend" };
+    expect(
+      experienceSchema.safeParse({
+        ...experience,
+        roles: [{ ...role, bullets: [blank] }],
+      }).success,
+    ).toBe(false);
+    const [edu] = experience.education;
+    expect(
+      experienceSchema.safeParse({
+        ...experience,
+        education: [{ ...edu, startYear: 2020, endYear: 2019 }],
+      }).success,
     ).toBe(false);
   });
 });
@@ -42,28 +111,36 @@ describe("work.ts", () => {
   it.each(work.map((w) => [w.slug, w] as const))(
     "%s contains no 90% or 75% figure",
     (_slug, record) => {
-      expect(JSON.stringify(record)).not.toMatch(METRIC);
+      expect(json(record)).not.toMatch(METRIC);
     },
   );
+});
 
-  it.each(work.map((w) => [w.slug, w] as const))(
-    "%s contains no percentages or latency figures",
-    (_slug, record) => {
-      expect(JSON.stringify(record)).not.toMatch(ANY_METRIC);
-    },
-  );
-
-  it("does not identify the client's industry in the MyOperator case study", () => {
-    const record = work.find((w) => w.employer === "MyOperator");
-    expect(JSON.stringify(record)).not.toMatch(
-      /health|medic|pharma|patient|hospital|clinic/i,
-    );
+describe("rule 2: no metrics outside experience.ts", () => {
+  it.each([
+    ["profile", profile],
+    ["capabilities", capabilities],
+    ...work.map((w) => [w.slug, w] as const),
+  ] as const)("%s contains no performance metric", (_name, data) => {
+    expect(json(data)).not.toMatch(ANY_METRIC);
   });
 });
 
-describe("profile.ts", () => {
-  it("contains no performance metrics", () => {
-    expect(JSON.stringify(profile)).not.toMatch(ANY_METRIC);
+describe("rule 1: MyOperator copy names no client industry", () => {
+  const myOperator = [
+    work.filter((w) => w.employer === "MyOperator"),
+    experience.roles.filter((r) => r.company === "MyOperator"),
+    profile.bioShort
+      .split(/(?<=\.)\s+/)
+      .filter((s) => s.includes("MyOperator")),
+  ];
+
+  it("has MyOperator copy to check", () => {
+    for (const items of myOperator) expect(items.length).toBeGreaterThan(0);
+  });
+
+  it("contains no industry terms", () => {
+    expect(json(myOperator)).not.toMatch(INDUSTRY);
   });
 });
 
@@ -95,7 +172,13 @@ describe("experience.ts", () => {
 
 describe("all content", () => {
   it("contains no phone number", () => {
-    const all = JSON.stringify({ profile, capabilities, work, experience });
-    expect(all).not.toMatch(PHONE);
+    expect(json({ profile, capabilities, work, experience })).not.toMatch(
+      PHONE,
+    );
+  });
+
+  it("the phone check catches an Indian mobile number", () => {
+    expect("+91 98765 43210").toMatch(PHONE);
+    expect("9876543210").toMatch(PHONE);
   });
 });

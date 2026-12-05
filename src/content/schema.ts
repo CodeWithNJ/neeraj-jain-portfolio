@@ -44,11 +44,14 @@ export const capabilitiesSchema = z
         (g) => g.emphasis === "supporting",
       );
       return (
-        firstSupporting === -1 ||
-        groups.slice(firstSupporting).every((g) => g.emphasis === "supporting")
+        groups[0].emphasis === "primary" &&
+        (firstSupporting === -1 ||
+          groups
+            .slice(firstSupporting)
+            .every((g) => g.emphasis === "supporting"))
       );
     },
-    { message: "supporting groups must come after every primary group" },
+    { message: "a primary group comes first; supporting groups come last" },
   );
 
 export const caseStudySchema = z.strictObject({
@@ -95,12 +98,16 @@ export const roleSchema = z.strictObject({
   bullets: z.array(experienceBulletSchema),
 });
 
-export const educationSchema = z.strictObject({
-  qualification: text,
-  institution: text,
-  startYear: z.int().min(1900),
-  endYear: z.int().min(1900),
-});
+export const educationSchema = z
+  .strictObject({
+    qualification: text,
+    institution: text,
+    startYear: z.int().min(1900),
+    endYear: z.int().min(1900),
+  })
+  .refine((e) => e.endYear >= e.startYear, {
+    message: "endYear must not be before startYear",
+  });
 
 export const experienceSchema = z.strictObject({
   roles: z.array(roleSchema).min(1),
