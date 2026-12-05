@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ANY_METRIC, METRIC } from "@/lib/metrics";
 import { capabilities } from "./capabilities";
 import { experience } from "./experience";
 import { profile } from "./profile";
@@ -14,9 +15,6 @@ import { work } from "./work";
 
 // Rule 2 in docs/content.md: metrics live in experience.ts only.
 // METRIC is the explicit check for the two known figures; ANY_METRIC catches the general case.
-const METRIC = /\b(90|75)\s*(%|percent)/i;
-const ANY_METRIC =
-  /%|\bpercent\b|\d+\s*ms\b|\bmilli ?seconds?\b|\d+(\.\d+)?\s*s\b|\bseconds?\b|\d+(\.\d+)?\s*x\b|\bsub-second\b|\bhalved\b/i;
 
 // Rule 1: a broad industry list, so no single client's industry stands out.
 const INDUSTRY =
