@@ -43,7 +43,8 @@ fi
 [[ "$c" =~ [[:space:]]vercel[[:space:]].*--prod ]] && block "production deploys happen via merges to main only."
 
 # 5. Secrets: don't let shell commands read env files.
-[[ "$c" =~ (cat|less|more|head|tail|grep|sed|awk|source|\.)[[:space:]][^|]*\.env(\.local|\.production|\.sentry-build-plugin|[[:space:]]|$) ]] && \
-  block "reading .env files is not allowed."
+# Match only when a reader command starts a shell segment (start, ;, &&, ||, |).
+env_re='(^|[;&|])[[:space:]]*(cat|less|more|head|tail|grep|sed|awk|source|\.)[[:space:]]+[^;&|]*\.env(\.local|\.production|\.sentry-build-plugin)?([[:space:]]|$)'
+[[ "$cmd" =~ $env_re ]] && block "reading .env files is not allowed."
 
 exit 0
