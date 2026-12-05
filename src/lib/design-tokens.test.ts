@@ -27,12 +27,12 @@ describe("parseThemeTokens", () => {
   --text-h1: 2rem;
   --text-h1--line-height: 1.1;
 }
-@theme inline {
+@theme static inline {
   --font-sans: var(--x), sans-serif;
 }
 :root { --not-a-token: 1px; }`;
 
-  it("reads @theme and @theme inline blocks, skipping resets", () => {
+  it("reads @theme blocks with any options, skipping resets", () => {
     expect(parseThemeTokens(css).map((t) => t.name)).toEqual([
       "--color-a",
       "--text-h1",

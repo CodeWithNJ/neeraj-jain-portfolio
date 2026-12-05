@@ -3,7 +3,7 @@
 
 export type Token = { name: string; value: string };
 
-const THEME_BLOCK = /@theme(?:\s+inline)?\s*\{([\s\S]*?)\n\}/g;
+const THEME_BLOCK = /@theme(?:\s+\w+)*\s*\{([\s\S]*?)\n\}/g;
 const DECLARATION = /^\s*(--[\w-]+)\s*:\s*([^;]+);/gm;
 
 /** Every custom property declared in an @theme block, in source order. Resets (`initial`) are skipped. */
@@ -23,6 +23,13 @@ export function tokensIn(tokens: Token[], prefix: string): Token[] {
   return tokens.filter(
     (t) => t.name.startsWith(prefix) && !t.name.slice(2).includes("--"),
   );
+}
+
+/** Value of one token; throws if it is missing so a renamed token fails loudly. */
+export function tokenValue(tokens: Token[], name: string): string {
+  const token = tokens.find((t) => t.name === name);
+  if (!token) throw new Error(`token ${name} missing from globals.css`);
+  return token.value;
 }
 
 function hexToRgb(hex: string): [number, number, number] {

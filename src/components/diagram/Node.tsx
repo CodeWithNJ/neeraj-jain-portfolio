@@ -30,8 +30,8 @@ export function Node({
         y={y}
         width={width}
         height={height}
-        rx={NODE.radius}
         style={{
+          rx: NODE.radius,
           fill: NODE.fill,
           stroke: emphasis ? NODE.strokeEmphasis : NODE.stroke,
           strokeWidth: emphasis ? STROKE.emphasis : STROKE.hairline,

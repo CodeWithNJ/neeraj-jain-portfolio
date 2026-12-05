@@ -7,7 +7,8 @@
  * won't change. Rationale and rules: docs/design-system.md.
  */
 
-@theme {
+/* static: emit every token even if no class uses it (the review page reads them at runtime). */
+@theme static {
   /* Drop Tailwind's defaults so only this system's tokens generate utilities. */
   --color-*: initial;
   --text-*: initial;
@@ -42,7 +43,8 @@
   --leading-body: 1.6;
   --leading-meta: 1.4;
 
-  /* Type scale (16px root). h2, h1 and display are fluid between 375px and 1280px. */
+  /* Type scale (16px root). h2, h1 and display are fluid; as specified they reach their maximum
+     at ~800px, ~836px and ~965px viewports respectively (see the PORT-5 PR). */
   --text-caption: 0.8125rem;
   --text-caption--line-height: var(--leading-meta);
   --text-meta: 0.875rem;

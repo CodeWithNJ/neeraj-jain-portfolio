@@ -7,6 +7,7 @@ import {
   AA_NORMAL_TEXT,
   contrastRatio,
   parseThemeTokens,
+  tokenValue,
   tokensIn,
 } from "@/lib/design-tokens";
 
@@ -39,7 +40,7 @@ const PROSE = [
 export default function TokensPage() {
   const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
   const tokens = parseThemeTokens(css);
-  const value = (name: string) => tokens.find((t) => t.name === name)!.value;
+  const value = (name: string) => tokenValue(tokens, name);
   const surface = value("--color-surface");
   const text = value("--color-text");
 

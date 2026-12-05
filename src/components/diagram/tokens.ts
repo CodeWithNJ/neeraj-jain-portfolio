@@ -14,9 +14,8 @@ export const NODE = {
   stroke: "var(--color-border-strong)",
   /** Emphasised nodes take the text colour as their outline. */
   strokeEmphasis: "var(--color-text-muted)",
-  radius: 2, // --radius-sm
+  radius: "var(--radius-sm)",
   height: 6 * GRID,
-  paddingX: 2 * GRID,
 } as const;
 
 /**

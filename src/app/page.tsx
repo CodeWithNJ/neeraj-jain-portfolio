@@ -6,7 +6,6 @@ export default function Home() {
     <div className="flex flex-col flex-1 items-center justify-center bg-surface">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-surface-raised sm:items-start">
         <Image
-          className="h-5 w-auto"
           src="/next.svg"
           alt="Next.js logo"
           width={100}
