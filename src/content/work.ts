@@ -23,7 +23,6 @@ export const work = workSchema.parse([
       ],
       teamContext: null,
     },
-    body: null,
   },
   {
     slug: "pharmacy-catalog-search",
@@ -46,7 +45,6 @@ export const work = workSchema.parse([
       ],
       teamContext: null,
     },
-    body: null,
   },
   {
     slug: "transcript-retrieval-service",
@@ -67,6 +65,5 @@ export const work = workSchema.parse([
       ],
       teamContext: null,
     },
-    body: null,
   },
 ]);

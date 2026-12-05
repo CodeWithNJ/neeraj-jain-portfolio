@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import { pageExtensionsFor } from "./src/lib/page-extensions";
@@ -27,7 +28,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
+// Case-study bodies (src/content/work/*.mdx) are imported, not routed, so pageExtensions stays as is.
+// No remark/rehype plugins: under Turbopack they must be given by name as strings (serializable options only).
+const withMDX = createMDX();
+
+export default withSentryConfig(withMDX(nextConfig), {
   // For all available options, see:
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/sourcemaps/uploading/bundler-plugin-options/
 
