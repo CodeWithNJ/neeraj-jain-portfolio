@@ -18,9 +18,10 @@ Loaded on demand. Keep it current; delete what stops being true.
 ## Layout
 
 - `src/app/` — routes: `layout.tsx`, `page.tsx` (+ `page.test.tsx`), `global-error.tsx` (Sentry error boundary), `globals.css`.
+- `src/content/` — site copy as Zod-validated data (`schema.ts`, `profile`, `capabilities`, `work`, `experience`); rules in `content.md`.
 - `src/lib/` — pure utilities; `sentry.ts` holds the shared Sentry init options (+ tests).
 - `src/instrumentation.ts`, `src/instrumentation-client.ts` — Sentry hooks for server/edge and browser.
-- `public/` — static assets served from `/`.
+- `public/` — static assets served from `/`; `public/resume/` holds the resume PDFs.
 - `docs/` — architecture and observability notes.
 - `.claude/`, `.github/` — agent kit (settings, hooks, skills, reviewer) and CI + PR template.
 - Root config — `next.config.ts`, `sentry.{server,edge}.config.ts`, `vitest.config.mts`, `eslint.config.mjs`, `.prettierrc.json`, `.nvmrc`.
