@@ -42,9 +42,10 @@ fi
 [[ "$c" =~ [[:space:]]git[[:space:]](filter-branch|filter-repo)[[:space:]] ]] && block "history rewrites are not allowed."
 [[ "$c" =~ [[:space:]]vercel[[:space:]].*--prod ]] && block "production deploys happen via merges to main only."
 
-# 5. Secrets: don't let shell commands read env files.
-# Match only when a reader command starts a shell segment (start, ;, &&, ||, |).
-env_re='(^|[;&|])[[:space:]]*(cat|less|more|head|tail|grep|sed|awk|source|\.)[[:space:]]+[^;&|]*\.env(\.local|\.production|\.sentry-build-plugin)?([[:space:]]|$)'
-[[ "$cmd" =~ $env_re ]] && block "reading .env files is not allowed."
+# 5. Secrets: don't let shell commands read env files (.env.example is allowed).
+# A reader command must start a shell segment: start, ; & | ( ` " '
+scan="${cmd//.env.example/}"
+env_re='(^|[;&|(`"'"'"'])[[:space:]]*(cat|less|more|head|tail|grep|sed|awk|source|\.)[[:space:]]+[^;&|]*\.env(\.[[:alnum:]_-]+)*([[:space:]"'"'"')`]|$)'
+[[ "$scan" =~ $env_re ]] && block "reading .env files is not allowed."
 
 exit 0
