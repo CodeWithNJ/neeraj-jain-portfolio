@@ -13,11 +13,13 @@ const HEADING_ID = "selected-work-heading";
 function WorkCard({ record }: { record: CaseStudy }) {
   return (
     <li className="border-b border-border py-8">
-      <h3 className="font-serif text-h3 font-semibold">
-        <Link href={`/work/${record.slug}`}>{record.problemHeadline}</Link>
+      <h3 className="max-w-reading font-serif text-h3 font-semibold">
+        <Link href={`/work/${record.slug}`} className="underline">
+          {record.problemHeadline}
+        </Link>
       </h3>
       <p className="mt-3 prose-measure text-text-muted">{record.summary}</p>
-      <ul className="mt-4 flex flex-col gap-1 text-meta text-text-subtle sm:flex-row sm:gap-x-6">
+      <ul className="mt-4 flex flex-col gap-1 text-meta text-text-subtle sm:flex-row sm:flex-wrap sm:gap-x-6">
         <li>{record.employer}</li>
         <li>{record.role}</li>
         <li>{record.stack.join(", ")}</li>
@@ -34,7 +36,11 @@ function WorkCard({ record }: { record: CaseStudy }) {
 export function SelectedWork() {
   return (
     <Container width="wide" className="py-20">
-      <section id="selected-work" aria-labelledby={HEADING_ID}>
+      <section
+        id="selected-work"
+        aria-labelledby={HEADING_ID}
+        className="scroll-mt-8"
+      >
         <h2 id={HEADING_ID} className="font-serif text-h2 font-semibold">
           Selected work
         </h2>
