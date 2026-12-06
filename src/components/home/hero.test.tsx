@@ -12,11 +12,29 @@ describe("Hero", () => {
     expect(headings[0]).toHaveTextContent(profile.name);
   });
 
-  it("leads with the positioning, then availability and location", () => {
+  it("stacks name, lead, status and links in that document order", () => {
+    const { container } = render(<Hero />);
+    const blocks = [...container.querySelectorAll("h1, p, ul")];
+    expect(blocks.map((el) => el.tagName)).toEqual(["H1", "P", "UL", "UL"]);
+    expect(blocks[0]).toHaveTextContent(profile.name);
+    expect(blocks[1]).toHaveTextContent(profile.positioning);
+    expect(blocks[2]).toHaveTextContent(profile.availability);
+    expect(blocks[2]).toHaveTextContent(profile.location);
+    expect(blocks[3]).toHaveTextContent(profile.email);
+  });
+
+  it("sets the lead paragraph at the prose measure", () => {
     render(<Hero />);
-    expect(screen.getByText(profile.positioning)).toBeInTheDocument();
-    expect(screen.getByText(profile.availability)).toBeInTheDocument();
-    expect(screen.getByText(profile.location)).toBeInTheDocument();
+    expect(screen.getByText(profile.positioning)).toHaveClass(
+      "prose-measure",
+      "text-lead",
+    );
+  });
+
+  it("groups the status facts and the contact links as lists", () => {
+    render(<Hero />);
+    expect(screen.getAllByRole("list")).toHaveLength(2);
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
   });
 
   it("links email, GitHub and LinkedIn, and nothing else", () => {
@@ -38,15 +56,16 @@ describe("Hero", () => {
   it("offers no resume PDF, download or button, and no section anchors yet", () => {
     const { container } = render(<Hero />);
     expect(
-      container.querySelector('a[href$=".pdf"], a[download], button'),
+      container.querySelector('a[href*=".pdf"], a[download], button'),
     ).toBeNull();
     // Selected work is a later ticket; the hero must not link an anchor that doesn't exist.
     expect(container.querySelector('a[href*="#"]')).toBeNull();
   });
 
-  it("keeps metrics out of the hero: they live on /resume (docs/content.md rule 2)", () => {
+  it("renders only profile copy, so no metrics reach it (docs/content.md rule 2)", () => {
     const { container } = render(<Hero />);
-    expect(container.textContent ?? "").not.toMatch(ANY_METRIC);
+    // innerHTML, not textContent: a metric hidden in an aria-label or href counts too.
+    expect(container.innerHTML).not.toMatch(ANY_METRIC);
   });
 
   it("leaves the main landmark to the root layout", () => {

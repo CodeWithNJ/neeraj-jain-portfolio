@@ -23,6 +23,14 @@ describe("Home page", () => {
     expect(data).not.toHaveProperty("telephone");
   });
 
+  it("renders the hero itself, not a bare heading", () => {
+    render(<Home />);
+    expect(screen.getByText(profile.positioning)).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link").map((a) => a.getAttribute("href")),
+    ).toEqual([`mailto:${profile.email}`, profile.github, profile.linkedin]);
+  });
+
   it("leaves the main landmark to the root layout", () => {
     render(<Home />);
     expect(screen.queryByRole("main")).toBeNull();
