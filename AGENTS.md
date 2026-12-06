@@ -4,7 +4,7 @@ Personal portfolio of Neeraj Jain. Public repo, public site. Recruiters and engi
 
 ## Current state
 
-The foundation is complete; the visible pages are next. PORT-4 through PORT-8 are shipped. Next: the home page sections, then the case-study template and copy.
+The foundation is complete; the visible pages are next. PORT-4 through PORT-8 are shipped; the home page hero is PORT-10. Next: the remaining home page sections — selected work, capabilities, the about teaser — then the case-study template and copy.
 
 Positioning was decided deliberately and has been reversed once before: the site presents Neeraj as a backend engineer. Don't reframe it around AI or LLM work. The Repill work is the centrepiece; AI experience is supporting range only.
 
