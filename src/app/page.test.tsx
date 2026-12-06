@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { profile } from "@/content/profile";
 import Home from "./page";
 
-describe("Home page (placeholder)", () => {
+describe("Home page", () => {
   it("renders exactly one h1", () => {
     render(<Home />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

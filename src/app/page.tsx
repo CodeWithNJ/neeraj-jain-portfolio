@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
+import { Hero } from "@/components/home/Hero";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { profile } from "@/content/profile";
 import { pageMetadata, personJsonLd, staticPages } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(staticPages.home);
 
-// Placeholder until the home page ticket. The root layout owns <main>; this owns the page's one h1.
+// The root layout owns <main>; the hero owns the page's one h1. Sections below it are later tickets.
 export default function Home() {
   return (
-    <Container className="py-16">
+    <>
       <JsonLd data={personJsonLd()} />
-      <h1 className="font-serif text-h1 font-semibold">{profile.name}</h1>
-    </Container>
+      <Hero />
+    </>
   );
 }
