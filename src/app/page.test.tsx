@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { profile } from "@/content/profile";
+import { work } from "@/content/work";
 import Home from "./page";
 
 describe("Home page", () => {
@@ -26,9 +27,30 @@ describe("Home page", () => {
   it("renders the hero itself, not a bare heading", () => {
     render(<Home />);
     expect(screen.getByText(profile.positioning)).toBeInTheDocument();
+    // Hero links first, then one per case study: this pins section order too.
     expect(
       screen.getAllByRole("link").map((a) => a.getAttribute("href")),
-    ).toEqual([`mailto:${profile.email}`, profile.github, profile.linkedin]);
+    ).toEqual([
+      `mailto:${profile.email}`,
+      profile.github,
+      profile.linkedin,
+      ...work.map((record) => `/work/${record.slug}`),
+    ]);
+  });
+
+  it("gives the header's /#selected-work link something to land on", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelector("#selected-work")).not.toBeNull();
+    expect(
+      screen.getByRole("region", { name: "Selected work" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps heading order h1 then h2 then h3", () => {
+    const { container } = render(<Home />);
+    expect(
+      [...container.querySelectorAll("h1, h2, h3")].map((h) => h.tagName),
+    ).toEqual(["H1", "H2", ...work.map(() => "H3")]);
   });
 
   it("leaves the main landmark to the root layout", () => {
