@@ -31,4 +31,4 @@ The site presents Neeraj as a backend engineer for full-time backend roles in In
 
 - No phone number anywhere in the repo. Tests check `src/content/`.
 - The order of `capabilities.ts` is deliberate: backend first, AI last, marked `supporting`.
-- Copy is Neeraj's. Agents edit for clarity only and never invent achievements, metrics, employers or dates.
+- Copy is Neeraj's. Drafting rules: see the copy rule in AGENTS.md. Never invent achievements, metrics, employers or dates.
